@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>eNPS Control - О методологии</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .grid-about { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 2rem; align-items: start; }
+        .formula-box { background: #f1f5f9; padding: 1.5rem; border-radius: 8px; font-weight: 700; font-size: 1.2rem; border-left: 4px solid #38bdf8; margin: 1.5rem 0; color: #0f172a; }
+        /* Раздел картинок от AI */
+        .ai-images { display: flex; flex-direction: column; gap: 1rem; }
+        .ai-images img { width: 80%; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); border: 1px solid #e2e8f0; }
+        .img-caption { font-size: 0.8rem; color: #64748b; text-align: center; margin-top: -0.5rem; font-style: italic; }
+        ul { margin-left: 1.5rem; margin-top: 0.5rem; }
+        li { margin-bottom: 0.5rem; }
+    </style>
+</head>
+<body>
+
+    <header style="display: flex; justify-content: space-between; align-items: center; height: 70px; padding: 0 30px 0 0px; box-sizing: border-box;">
+    <div class="logo" style="display: flex; align-items: center; height: 100%;">
+        <img src="logo.png" alt="eNPS Analytics Control Logo" style="height: 71px; width: auto; object-fit: contain;">
+    </div>
+    <nav style="display: flex; align-items: center;">
+        <a href="index.html">Главная</a>
+        <a href="about.html">О методологии</a>
+        <a href="results.html">Результаты</a>
+        <a href="action.html">План действий</a>
+        <a href="contacts.html">Контакты</a>
+    </nav>
+    </header>
+
+    <main>
+        <div class="grid-about">
+            <div>
+                <h1 style="margin-bottom: 1.5rem;">Методология Employee Net Promoter Score</h1>
+                <p><strong>eNPS</strong> — самый популярный в мире инструмент экспресс-диагностики лояльности персонала. В ходе опроса сотрудники анонимно отвечают на вопрос: «Оцените от 0 до 10, насколько вы готовы рекомендовать нашу компанию как отличное место работы?»</p>
+                
+                <h2 style="margin-top: 2rem;">Деление на категории:</h2>
+                <ul>
+                    <li><strong>Промоутеры (9-10 баллов):</strong> Преданные сотрудники, готовые выкладываться на максимум.</li>
+                    <li><strong>Пассивные (7-8 баллов):</strong> Лояльны, но работают без явного энтузиазма, легко могут уйти к конкурентам.</li>
+                    <li><strong>Критики (0-6 баллов):</strong> Демотивированы, открыто или скрыто выражают недовольство условиями труда.</li>
+                </ul>
+
+                <div class="formula-box">Формула: eNPS = % Промоутеров - % Критиков</div>
+                <p>Значение индекса может находиться в диапазоне от -100 до +100. Показатель выше +30 указывает на здоровую экосистему внутри коллектива.</p>
+            </div>
+
+            <div class="ai-images">
+                <div>
+                    <img src="office_data.jpg" alt="Анализ данных AI">
+                    <p class="img-caption">Corporate data analysis, metrics dashboard, minimal flat design</p>
+                </div>
+                <div>
+                    <img src="happy_team.jpg" alt="Команда AI">
+                    <p class="img-caption">Happy office workers high five, team satisfaction, flat art</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        Ачилов Эльдар | Дисциплина: ИКТ | Университет Нархоз Школа цифровых технологий<br>
+        Образовательная программа: Кибербезопасность | © 2026 год
+    </footer>
+
+    <div class="music-player-panel" style="position: fixed; bottom: 20px; right: 20px; background: #ffffff; padding: 10px 16px; border-radius: 30px; box-shadow: 0 10px 25px 	rgba(0,0,0,0.15); display: flex; align-items: center; gap: 12px; z-index: 9999; border: 1px solid #e2e8f0;">
+    	<span style="color: #0f172a; font-size: 12px; font-weight: 600; font-family: sans-serif; white-space: nowrap;">Interstellar</span>
+    	<button id="pageMusicToggle" style="background: #38bdf8; border: none; width: 32px; height: 32px; border-radius: 50%; color: white; cursor: pointer; display: flex; align-items: 	center; justify-content: center; font-size: 14px;">▶</button>
+    	<input type="range" id="pageVolumeSlider" min="0" max="1" step="0.05" value="0.3" style="cursor: pointer; width: 80px;">
+</div>
+
+	<script src="global.js"></script>
+</body>
+</html>

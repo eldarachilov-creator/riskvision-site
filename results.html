@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>eNPS Control - Результаты</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        table { width: 100%; border-collapse: collapse; background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.05); border: 1px solid #e2e8f0; margin-bottom: 2rem; }
+        th { background-color: #0f172a; color: white; padding: 1rem; text-align: center; cursor: pointer; user-select: none; }
+        th:hover { background-color: #1e293b; }
+        td { padding: 1rem; text-align: center; border-bottom: 1px solid #e2e8f0; }
+        tr:last-child td { border-bottom: none; }
+        .ai-agent-section { background: #f0fdf4; border: 1px solid #bbf7d0; padding: 1.5rem; border-radius: 8px; margin-top: 2rem; }
+        .ai-output { background: white; padding: 1rem; border-radius: 6px; border: 1px solid #e2e8f0; margin-top: 1rem; font-style: italic; min-height: 50px; display: none; }
+    </style>
+</head>
+<body>
+
+    <header style="display: flex; justify-content: space-between; align-items: center; height: 70px; padding: 0 30px 0 0px; box-sizing: border-box;">
+    <div class="logo" style="display: flex; align-items: center; height: 100%;">
+        <img src="logo.png" alt="eNPS Analytics Control Logo" style="height: 71px; width: auto; object-fit: contain;">
+    </div>
+    <nav style="display: flex; align-items: center;">
+        <a href="index.html">Главная</a>
+        <a href="about.html">О методологии</a>
+        <a href="results.html">Результаты</a>
+        <a href="action.html">План действий</a>
+        <a href="contacts.html">Контакты</a>
+    </nav>
+    </header>
+
+    <main>
+        <h1 style="margin-bottom: 0.5rem;">Результаты исследования eNPS</h1>
+        <p style="color: #64748b; margin-bottom: 1.5rem;">💡 Кликните по заголовку любого столбца таблицы, чтобы активировать <strong>динамическую сортировку данных</strong>.</p>
+        
+        <table id="enpsTable">
+            <thead>
+                <tr>
+                    <th style="text-align: left;">Департамент ↕</th>
+                    <th>% Промоутеров ↕</th>
+                    <th>% Пассивных ↕</th>
+                    <th>% Критиков ↕</th>
+                    <th>Индекс eNPS ↕</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td style="text-align: left; font-weight: 600;">IT и Разработка</td>
+                    <td>55</td>
+                    <td>30</td>
+                    <td>15</td>
+                    <td style="font-weight: 700; color: #16a34a;">40</td>
+                </tr>
+                <tr>
+                    <td style="text-align: left; font-weight: 600;">Продажи и Маркетинг</td>
+                    <td>40</td>
+                    <td>35</td>
+                    <td>25</td>
+                    <td style="font-weight: 700; color: #16a34a;">15</td>
+                </tr>
+                <tr>
+                    <td style="text-align: left; font-weight: 600;">HR и Администрирование</td>
+                    <td>60</td>
+                    <td>30</td>
+                    <td>10</td>
+                    <td style="font-weight: 700; color: #16a34a;">50</td>
+                </tr>
+                <tr>
+                    <td style="text-align: left; font-weight: 600;">Клиентский сервис</td>
+                    <td>30</td>
+                    <td>40</td>
+                    <td>30</td>
+                    <td style="font-weight: 700; color: #ea580c;">0</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <section class="ai-agent-section">
+            <h3 style="color: #166534; display: flex; align-items: center; gap: 8px;">🤖 Интерактивный AI-Аналитик (Работа через API данных)</h3>
+            <p style="font-size: 0.9rem; color: #14532d; margin-top: 0.5rem;">Выберите интересующий вас департамент из выпадающего списка. Модуль ИИ в реальном времени обработает метрики и сгенерирует экспертный вывод.</p>
+            
+            <div style="margin-top: 1rem; display: flex; gap: 10px;">
+                <select id="deptSelect" style="padding: 0.5rem; border-radius: 6px; border: 1px solid #cbd5e1; font-family: inherit;">
+                    <option value="it">IT и Разработка (eNPS +40)</option>
+                    <option value="sales">Продажи и Маркетинг (eNPS +15)</option>
+                    <option value="hr">HR и Администрирование (eNPS +50)</option>
+                    <option value="service">Клиентский сервис (eNPS 0)</option>
+                </select>
+                <button class="btn" onclick="runAiAgent()">Запустить AI-анализ</button>
+            </div>
+            <div class="ai-output" id="aiResponse"></div>
+        </section>
+    </main>
+
+    <footer>
+        Ачилов Эльдар | Дисциплина: ИКТ | Университет Нархоз Школа цифровых технологий<br>
+        Образовательная программа: Кибербезопасность | © 2026 год
+    </footer>
+
+    <div class="music-player-panel" style="position: fixed; bottom: 20px; right: 20px; background: #ffffff; padding: 10px 16px; border-radius: 30px; box-shadow: 0 10px 25px 	rgba(0,0,0,0.15); display: flex; align-items: center; gap: 12px; z-index: 9999; border: 1px solid #e2e8f0;">
+    	<span style="color: #0f172a; font-size: 12px; font-weight: 600; font-family: sans-serif; white-space: nowrap;">Interstellar</span>
+    	<button id="pageMusicToggle" style="background: #38bdf8; border: none; width: 32px; height: 32px; border-radius: 50%; color: white; cursor: pointer; display: flex; align-items: 	center; justify-content: center; font-size: 14px;">▶</button>
+    	<input type="range" id="pageVolumeSlider" min="0" max="1" step="0.05" value="0.3" style="cursor: pointer; width: 80px;">
+    </div>
+
+	<script src="global.js"></script>    <script>
+        // JS для сортировки таблицы (Компонент 5)
+        const table = document.getElementById('enpsTable');
+        const headers = table.querySelectorAll('th');
+        headers.forEach((header, index) => {
+            let asc = true;
+            header.addEventListener('click', () => {
+                const rows = Array.from(table.querySelectorAll('tbody tr'));
+                rows.sort((rowA, rowB) => {
+                    const cellA = rowA.children[index].innerText;
+                    const cellB = rowB.children[index].innerText;
+                    const numA = parseFloat(cellA);
+                    const numB = parseFloat(cellB);
+                    if (!isNaN(numA) && !isNaN(numB)) {
+                        return asc ? numA - numB : numB - numA;
+                    }
+                    return asc ? cellA.localeCompare(cellB) : cellB.localeCompare(cellA);
+                });
+                asc = !asc;
+                const tbody = table.querySelector('tbody');
+                tbody.innerHTML = '';
+                rows.forEach(row => tbody.appendChild(row));
+            });
+        });
+
+        // JS для симуляции ИИ-анализа данных по API (Компонент 4)
+        function runAiAgent() {
+            const select = document.getElementById('deptSelect');
+            const responseDiv = document.getElementById('aiResponse');
+            const val = select.value;
+            responseDiv.style.display = "block";
+            responseDiv.innerHTML = "⚡ ИИ анализирует массив данных...";
+            
+            const database = {
+                it: "🤖 [AI Agent]: Индекс лояльности IT (+40) значительно выше среднерыночного. Команда ценит гибкий график и стек технологий. Рекомендация ИИ: удерживать текущий уровень, обратить внимание на выгорание топ-разработчиков.",
+                sales: "🤖 [AI Agent]: Отдел продаж показывает умеренный eNPS (+15). Наблюдается высокий процент пассивных сотрудников (35%). Анализ открытых текстовых меток выявил недовольство планами KPI. Рекомендация ИИ: пересмотреть прозрачность бонусов.",
+                hr: "🤖 [AI Agent]: Абсолютный лидер компании (+50). Сверхвысокая вовлеченность. Критиков всего 10%. Рекомендация ИИ: масштабировать управленческие практики руководителей этого отдела на всю компанию.",
+                service: "🤖 [AI Agent]: Критическая зона (eNPS: 0). Равное количество Промоутеров и Критиков (по 30%). Главная болевая точка по результатам текстового ИИ-кластеризатора — эмоциональное истощение из-за рутины. Требуется срочное вмешательство HR."
+            };
+
+            setTimeout(() => {
+                responseDiv.innerHTML = database[val];
+            }, 1500); 
+        }
+    </script>
+</body>
+</html>

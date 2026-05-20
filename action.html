@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>eNPS Control - План действий</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .action-card { background: white; padding: 1.5rem; border-radius: 8px; border-left: 5px solid #38bdf8; margin-bottom: 1.5rem; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+        .action-meta { display: flex; gap: 15px; font-size: 0.85rem; color: #64748b; margin-top: 0.5rem; }
+        .tag { background: #e2e8f0; padding: 2px 8px; border-radius: 4px; font-weight: 500; }
+    </style>
+</head>
+<body>
+
+    <header style="display: flex; justify-content: space-between; align-items: center; height: 70px; padding: 0 30px 0 0px; box-sizing: border-box;">
+    <div class="logo" style="display: flex; align-items: center; height: 100%;">
+        <img src="logo.png" alt="eNPS Analytics Control Logo" style="height: 71px; width: auto; object-fit: contain;">
+    </div>
+    <nav style="display: flex; align-items: center;">
+        <a href="index.html">Главная</a>
+        <a href="about.html">О методологии</a>
+        <a href="results.html">Результаты</a>
+        <a href="action.html">План действий</a>
+        <a href="contacts.html">Контакты</a>
+    </nav>
+    </header>
+
+    <main>
+        <h1 style="margin-bottom: 1.5rem;">Утвержденный план организационных улучшений</h1>
+        <p style="margin-bottom: 2rem;">На основе аналитических инсайтов, полученных в ходе исследования, и рекомендаций нашего AI-модуля, руководство компании утвердило следующую дорожную карту оптимизации:</p>
+
+        <div class="action-card">
+            <h3>1. Модернизация премиальной системы KPI</h3>
+            <p style="color: #475569; margin-top: 0.5rem;">Разработка полностью прозрачной и понятной формулы начисления квартальных бонусов. Данный шаг направлен на трансформацию «пассивных» сотрудников в отделе продаж в лояльных промоутеров.</p>
+            <div class="action-meta">
+                <span>Срок: <strong>Конец Q3</strong></span>
+                <span class="tag">Фокус: Продажи</span>
+            </div>
+        </div>
+
+        <div class="action-card" style="border-left-color: #10b981;">
+            <h3>2. Оптимизация нагрузки в Клиентском сервисе</h3>
+            <p style="color: #475569; margin-top: 0.5rem;">Внедрение ИИ-копилота для автоматизации ответов на рутинные запросы клиентов. Это позволит снизить уровень выгорания специалистов поддержки, где показатель eNPS опустился до нуля.</p>
+            <div class="action-meta">
+                <span>Срок: <strong>Внедрение в течение месяца</strong></span>
+                <span class="tag">Фокус: Поддержка</span>
+            </div>
+        </div>
+
+        <div class="action-card" style="border-left-color: #f59e0b;">
+            <h3>3. Развитие института менторства и горизонтальных связей</h3>
+            <p style="color: #475569; margin-top: 0.5rem;">Запуск регулярных кросс-функциональных сессий обмена опытом. Сотрудники из отделов с высоким eNPS (HR, IT) выступят менторами для команд, находящихся в стрессовых зонах.</p>
+            <div class="action-meta">
+                <span>Срок: <strong>Раз в месяц</strong></span>
+                <span class="tag">Фокус: Вся компания</span>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        Ачилов Эльдар | Дисциплина: ИКТ | Университет Нархоз Школа цифровых технологий<br>
+        Образовательная программа: Кибербезопасность | © 2026 год
+    </footer>
+
+    <div class="music-player-panel" style="position: fixed; bottom: 20px; right: 20px; background: #ffffff; padding: 10px 16px; border-radius: 30px; box-shadow: 0 10px 25px 	rgba(0,0,0,0.15); display: flex; align-items: center; gap: 12px; z-index: 9999; border: 1px solid #e2e8f0;">
+    	<span style="color: #0f172a; font-size: 12px; font-weight: 600; font-family: sans-serif; white-space: nowrap;">Interstellar</span>
+    	<button id="pageMusicToggle" style="background: #38bdf8; border: none; width: 32px; height: 32px; border-radius: 50%; color: white; cursor: pointer; display: flex; align-items: 	center; justify-content: center; font-size: 14px;">▶</button>
+    	<input type="range" id="pageVolumeSlider" min="0" max="1" step="0.05" value="0.3" style="cursor: pointer; width: 80px;">
+    </div>
+
+	<script src="global.js"></script></body>
+</html>
